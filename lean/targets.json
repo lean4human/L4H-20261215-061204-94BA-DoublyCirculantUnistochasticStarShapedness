@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-061204-94BA-DoublyCirculantUnistochasticStarShapedness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "72faaf387bd00b7a21a8b2de20482dabb7bf4dd7f7802399f5a5ebcc06ba0219",
+      "source": {
+        "revision": "5ac57bd51c6597297e0f874806ff5a7797732904",
+        "path": "README.md",
+        "sha256": "8373622f725ade520c41bfd8cc6a6bab5d493cb317c4c1a08baaa1df3dd6e647",
+        "authors": [
+          "Grzegorz Rajchel-Mieldzioć",
+          "Kamil Korzekwa",
+          "Zbigniew Puchała",
+          "Karol Życzkowski"
+        ],
+        "locator": "Section V, printed p. 13, the parenthetical restriction to doubly circulant unistochastic matrices in the final paragraph.",
+        "prior_credit": "Rajchel-Mieldzioć, Korzekwa, Puchała and Życzkowski give the order-two case through Eq. (52), the order-three star-shapedness through Corollary 16, and the order-four circulant star-shapedness through Theorem 17. Lemma 18 transfers these conclusions to the doubly circulant set. Order one is immediate."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $d$ and every $B\\in\\mathcal C_d^2$, does the entire line segment from $W_d$ to $B$ lie in $\\mathcal C_d^2$? That is, does\n$$\n(1-t)W_d+tB\\in\\mathcal C_d^2\n\\qquad\\text{for every }t\\in[0,1]\n$$\nhold for all such $d$ and $B$?",
+          "title": "Star-shapedness of doubly circulant unistochastic matrices about the flat matrix",
+          "value": "The question asks whether mixing any transition matrix that has a circulant unitary realization with the uniform transition matrix always preserves the existence of a circulant unitary realization."
+        },
+        "zh": {
+          "statement": "对每个正整数 $d$ 和每个 $B\\in\\mathcal C_d^2$，从 $W_d$ 到 $B$ 的整条线段是否都属于 $\\mathcal C_d^2$？也就是说，对每个这样的 $d$ 和 $B$ 以及任意 $t\\in[0,1]$，是否都有下式成立？\n$$\n(1-t)W_d+tB\\in\\mathcal C_d^2.\n$$",
+          "title": "双循环酉随机矩阵集关于平坦矩阵的星形性",
+          "value": "本题考察具有循环酉实现的转移矩阵与均匀转移矩阵按任意比例混合后，是否仍具有循环酉实现。"
+        }
+      }
+    }
+  }
 }
