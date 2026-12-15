@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "72faaf387bd00b7a21a8b2de20482dabb7bf4dd7f7802399f5a5ebcc06ba0219",
       "source": {
-        "revision": "5ac57bd51c6597297e0f874806ff5a7797732904",
+        "revision": "779d745f91d5c75fd0f93e964afbdbe837a15604",
         "path": "README.md",
-        "sha256": "8373622f725ade520c41bfd8cc6a6bab5d493cb317c4c1a08baaa1df3dd6e647",
+        "sha256": "3b3a4294a9f182a441af3ea68ab2734dde364fa41c09c639114d0abb8d65c9c8",
         "authors": [
           "Grzegorz Rajchel-Mieldzioć",
           "Kamil Korzekwa",
