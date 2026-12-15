@@ -1,0 +1,144 @@
+{
+  "clauses": [
+    {
+      "excerpt": "# Star-shapedness of doubly circulant unistochastic matrices about the flat matrix",
+      "id": "en-title",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 0 < d →\n    ∀ B : Matrix (Fin d) (Fin d) ℝ, DoublyCirculantStarShaped.HasCirculantLift B →\n      ∀ t : ℝ, 0 ≤ t → t ≤ 1 →\n        DoublyCirculantStarShaped.HasCirculantLift\n          ((1 - t) • DoublyCirculantStarShaped.flatMatrix d + t • B)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $d$ and every $B\\in\\mathcal C_d^2$, does the entire line segment from $W_d$ to $B$ lie in $\\mathcal C_d^2$? That is, does",
+      "id": "en-positive-dimension",
+      "lean_fragment": "  ∀ d : ℕ, 0 < d →\n    ∀ B : Matrix (Fin d) (Fin d) ℝ, DoublyCirculantStarShaped.HasCirculantLift B →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All matrices have size $d\\times d$. Indices are in $\\mathbb Z/d\\mathbb Z$. A matrix $M$ is circulant if $M_{jk}=v_{j-k}$ for some vector $v$. Write $\\mathcal C_d$ for the circulant matrices and $\\mathcal U_d$ for the real matrices $B$ admitting a complex unitary matrix $U$ with $B_{jk}=|U_{jk}|^2$ for all $j,k$.",
+      "id": "en-real-matrix-and-indices",
+      "lean_fragment": "def DoublyCirculantStarShaped.HasCirculantLift {d : ℕ}\n    (B : Matrix (Fin d) (Fin d) ℝ) : Prop :=\n  ∃ z : Fin d → ℂ, Matrix.circulant z ∈ Matrix.unitaryGroup (Fin d) ℂ ∧\n    B = Matrix.of (fun i j => ‖z (i - j)‖ ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In $\\mathcal C_d\\cap\\mathcal U_d$, the resulting real matrix $B$ is circulant and its unitary realization may be any complex unitary matrix. In $\\mathcal C_d^2$, Definition 6 requires the existence of a circulant complex unitary realization. Equivalently, $B\\in\\mathcal C_d^2$ if there is a complex vector $z$ such that the matrix with entries $z_{j-k}$ is unitary and $B_{jk}=|z_{j-k}|^2$ for all $j,k$.",
+      "id": "en-circulant-unitary-witness",
+      "lean_fragment": "def DoublyCirculantStarShaped.HasCirculantLift {d : ℕ}\n    (B : Matrix (Fin d) (Fin d) ℝ) : Prop :=\n  ∃ z : Fin d → ℂ, Matrix.circulant z ∈ Matrix.unitaryGroup (Fin d) ℂ ∧\n    B = Matrix.of (fun i j => ‖z (i - j)‖ ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The flat van der Waerden matrix has entries $(W_d)_{jk}=1/d$ for all $j,k$.",
+      "id": "en-flat-centre",
+      "lean_fragment": "def DoublyCirculantStarShaped.flatMatrix (d : ℕ) : Matrix (Fin d) (Fin d) ℝ :=\n  Matrix.of (fun _ _ => (1 : ℝ) / (d : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $d$ and every $B\\in\\mathcal C_d^2$, does the entire line segment from $W_d$ to $B$ lie in $\\mathcal C_d^2$? That is, does\n$$\n(1-t)W_d+tB\\in\\mathcal C_d^2\n\\qquad\\text{for every }t\\in[0,1]\n$$\nhold for all such $d$ and $B$?",
+      "id": "en-closed-segment",
+      "lean_fragment": "  ∀ d : ℕ, 0 < d →\n    ∀ B : Matrix (Fin d) (Fin d) ℝ, DoublyCirculantStarShaped.HasCirculantLift B →\n      ∀ t : ℝ, 0 ≤ t → t ≤ 1 →\n        DoublyCirculantStarShaped.HasCirculantLift\n          ((1 - t) • DoublyCirculantStarShaped.flatMatrix d + t • B)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "双循环酉随机矩阵集关于平坦矩阵的星形性",
+      "id": "zh-title",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 0 < d →\n    ∀ B : Matrix (Fin d) (Fin d) ℝ, DoublyCirculantStarShaped.HasCirculantLift B →\n      ∀ t : ℝ, 0 ≤ t → t ≤ 1 →\n        DoublyCirculantStarShaped.HasCirculantLift\n          ((1 - t) • DoublyCirculantStarShaped.flatMatrix d + t • B)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个正整数 $d$ 和每个 $B\\in\\mathcal C_d^2$，从 $W_d$ 到 $B$ 的整条线段是否都属于 $\\mathcal C_d^2$？也就是说，对每个这样的 $d$ 和 $B$ 以及任意 $t\\in[0,1]$，是否都有下式成立？",
+      "id": "zh-positive-dimension",
+      "lean_fragment": "  ∀ d : ℕ, 0 < d →\n    ∀ B : Matrix (Fin d) (Fin d) ℝ, DoublyCirculantStarShaped.HasCirculantLift B →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "所有矩阵均为 $d\\times d$ 矩阵，指标取自 $\\mathbb Z/d\\mathbb Z$。若存在向量 $v$ 使 $M_{jk}=v_{j-k}$，则称 $M$ 为循环矩阵。记 $\\mathcal C_d$ 为循环矩阵集，记 $\\mathcal U_d$ 为酉随机矩阵集，即存在复酉矩阵 $U$ 使所有元素满足 $B_{jk}=|U_{jk}|^2$ 的实矩阵 $B$ 所成的集合。",
+      "id": "zh-real-matrix-and-indices",
+      "lean_fragment": "def DoublyCirculantStarShaped.HasCirculantLift {d : ℕ}\n    (B : Matrix (Fin d) (Fin d) ℝ) : Prop :=\n  ∃ z : Fin d → ℂ, Matrix.circulant z ∈ Matrix.unitaryGroup (Fin d) ℂ ∧\n    B = Matrix.of (fun i j => ‖z (i - j)‖ ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "在 $\\mathcal C_d\\cap\\mathcal U_d$ 中，实矩阵 $B$ 为循环矩阵，其实现可取任意满足平方模条件的复酉矩阵。按定义 6，$\\mathcal C_d^2$ 中的矩阵须具有一个循环复酉实现。等价地，$B\\in\\mathcal C_d^2$ 当且仅当存在复向量 $z$，使以 $z_{j-k}$ 为元素的矩阵为酉矩阵，且对所有 $j,k$ 均有 $B_{jk}=|z_{j-k}|^2$。",
+      "id": "zh-circulant-unitary-witness",
+      "lean_fragment": "def DoublyCirculantStarShaped.HasCirculantLift {d : ℕ}\n    (B : Matrix (Fin d) (Fin d) ℝ) : Prop :=\n  ∃ z : Fin d → ℂ, Matrix.circulant z ∈ Matrix.unitaryGroup (Fin d) ℂ ∧\n    B = Matrix.of (fun i j => ‖z (i - j)‖ ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "平坦的范德瓦尔登矩阵 $W_d$ 的每个元素都是 $1/d$。",
+      "id": "zh-flat-centre",
+      "lean_fragment": "def DoublyCirculantStarShaped.flatMatrix (d : ℕ) : Matrix (Fin d) (Fin d) ℝ :=\n  Matrix.of (fun _ _ => (1 : ℝ) / (d : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个正整数 $d$ 和每个 $B\\in\\mathcal C_d^2$，从 $W_d$ 到 $B$ 的整条线段是否都属于 $\\mathcal C_d^2$？也就是说，对每个这样的 $d$ 和 $B$ 以及任意 $t\\in[0,1]$，是否都有下式成立？\n$$\n(1-t)W_d+tB\\in\\mathcal C_d^2.\n$$",
+      "id": "zh-closed-segment",
+      "lean_fragment": "  ∀ d : ℕ, 0 < d →\n    ∀ B : Matrix (Fin d) (Fin d) ℝ, DoublyCirculantStarShaped.HasCirculantLift B →\n      ∀ t : ℝ, 0 ≤ t → t ≤ 1 →\n        DoublyCirculantStarShaped.HasCirculantLift\n          ((1 - t) • DoublyCirculantStarShaped.flatMatrix d + t • B)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-779d745f91d5c75fd0f93e964afbdbe837a15604",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the segment property at every positive order using squared moduli of circulant complex unitary matrices. A proof or a disproof decides the exact parenthetical question.",
+      "credit": "Grzegorz Rajchel-Mieldzioć, Kamil Korzekwa, Zbigniew Puchała and Karol Życzkowski ask the parenthetical question in arXiv:2101.11288v1, §V, printed p. 13. Their Eq. (52), Corollary 16, Theorem 17 and Lemma 18 account for orders two through four. Order one follows directly.",
+      "motivation": "Mixing a transition matrix with the uniform transition matrix traces a segment in the Birkhoff polytope. The question asks whether every point on that segment still has a circulant complex unitary realization.",
+      "statement": "For every positive integer $d$ and every $B\\in\\mathcal C_d^2$, does the entire line segment from $W_d$ to $B$ lie in $\\mathcal C_d^2$? That is, does\n$$\n(1-t)W_d+tB\\in\\mathcal C_d^2\n\\qquad\\text{for every }t\\in[0,1]\n$$\nhold for all such $d$ and $B$?",
+      "title": "Star-shapedness of doubly circulant unistochastic matrices about the flat matrix"
+    },
+    "zh": {
+      "contribution": "冻结命题用循环复酉矩阵的逐项平方模刻画双循环酉随机矩阵，并断言每个正维数下从平坦矩阵到任意此类矩阵的闭线段仍属于该集合。证明或否证均回答该括号内的原问。",
+      "credit": "Grzegorz Rajchel-Mieldzioć、Kamil Korzekwa、Zbigniew Puchała 和 Karol Życzkowski 在 arXiv:2101.11288v1 印刷第 13 页第 V 节末段的括号中提出本问。式（52）、推论 16、定理 17 和引理 18 覆盖二至四阶，一阶由定义直接得到。",
+      "motivation": "把转移矩阵与均匀转移矩阵混合，会在比尔霍夫多面体中描出一条线段。本题询问这条线段上的每一点是否仍有循环复酉实现。",
+      "statement": "对每个正整数 $d$ 和每个 $B\\in\\mathcal C_d^2$，从 $W_d$ 到 $B$ 的整条线段是否都属于 $\\mathcal C_d^2$？也就是说，对每个这样的 $d$ 和 $B$ 以及任意 $t\\in[0,1]$，是否都有下式成立？\n$$\n(1-t)W_d+tB\\in\\mathcal C_d^2.\n$$",
+      "title": "双循环酉随机矩阵集关于平坦矩阵的星形性"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-061204-94BA-DoublyCirculantUnistochasticStarShapedness",
+  "review_scope": {
+    "boundary_cases": "At t = 0 the matrix is (1−0)W_d + 0B = W_d, corresponding to λ = 1. At t = 1 it is 0W_d + B = B, corresponding to λ = 0. Both values satisfy 0 ≤ t and t ≤ 1. The centre has the circulant lift constructed here for every positive d, and the t = 1 endpoint has the witness from the starting hypothesis. At d = 1 the unitary condition forces the only entry modulus to be one, so B = W_1 = [1] and the segment is constant. For d = 1, the only bistochastic matrix is [1] and it is its own lift. For d = 2, §IV.A p. 9 Eq. (52) has B(a) with diagonal a and off-diagonal 1−a, where 0 ≤ a ≤ 1. Its circulant lift has diagonal i√a and off-diagonal √(1−a). Its row squared norms are a + (1−a) = 1 and the cross inner product cancels. A segment from B(1/2) to B(a) stays in the family because its diagonal is (1−t)/2 + ta ∈ [0,1]. For d = 3, §IV.A p. 9 Corollary 16 gives membership in U₃ all along the segment. If the starting matrix has cyclic coefficient v, the mixture has coefficients (1−t)/3 + tvᵣ and stays circulant. For d = 4, §IV.A p. 9 Theorem 17 directly gives the segment property in C₄ ∩ U₄. Its bracelet characterization is accompanied by star-shapedness in that circulant slice, not a statement about all U₄. §IV.B p. 11 Lemma 18 identifies C_d ∩ U_d with C_d^2 in these low orders, so each of the preceding segment memberships is membership in C_d^2. The first unaddressed order for either circulant restriction in this version is d = 5. The text's d > 3 applies to U_d in the opening clause, so the unrestricted question has a different boundary.",
+    "correspondence": {
+      "conclusion": "For each admissible d, B and t, the matrix with entries (1−t)/d + tBᵢⱼ admits a circulant complex unitary lift. This is membership in C_d^2 with all the Definition 6 conditions.",
+      "correspondence": "For d > 0, sending i : Fin d to the residue of i.val is a bijection with ℤ/dℤ. Its inverse takes the least nonnegative representative. In this range Fin subtraction has value (i.val + d − j.val) mod d, so the bijection carries i − j to the residue difference. Relabel both rows and columns along this bijection, which preserves equality, conjugate transpose, multiplication by a finite reindexing of the summation variable, and the identity. Given B in C_d^2, take its complex circulant unitary U and define zᵣ = Uᵣ₀. Equation (7) gives U = Matrix.circulant z entrywise. Its unitarity proves group membership, and Bᵢⱼ = |Uᵢⱼ|² gives B = Matrix.of (fun i j => ‖z (i − j)‖²) by matrix extensionality. Conversely from a Lean witness z take U = Matrix.circulant z. Group membership makes U unitary and evaluation at each (i,j) yields Bᵢⱼ = |Uᵢⱼ|². The real coefficient vᵣ = ‖zᵣ‖² gives Bᵢⱼ = vᵢ₋ⱼ, so B is also circulant and belongs to C_d^2. Equation (39) uses λ as the coefficient of W_d. The map t = 1 − λ is an involution of the closed interval [0,1] and sends (1−λ)B + λW_d to (1−t)W_d + tB. At every i,j, the Lean matrix scalar actions and addition evaluate to (1−t)/d + tBᵢⱼ. This is exactly the corresponding source entry, so matrix extensionality identifies the two matrices and the equivalence of the lift predicates transports membership both ways. Given the source universal segment property, introduce d, its positivity proof, B with a Lean lift, and t with the two bounds. Transport the lift to source membership, apply the property at λ = 1−t, and transport the resulting lift back. Given the Lean universal proposition, represent any admissible source d and B over Fin d, transport source membership to a Lean witness, specialize at t = 1−λ, and transport the conclusion back to the source. These maps give both implications on all positive orders. A counterexample d, B and segment parameter transfers pointwise in either direction, so a proof or a disproof of wishpool_target_prop answers the original yes-or-no question in its entirety.",
+      "definitions": "§II p. 3, Definition 4 requires Bⱼₖ = |Uⱼₖ|² for a unitary U. §II p. 4, Definition 5, Eq. (7) gives Mⱼ₊ₗ,ₖ = Mⱼ,ₖ₋ₗ with operations modulo d. Definition 6 reads “The set of d × d doubly circulant unistochastic matrices C_d^2 consists of these circulant unistochastic matrices for which there exists the corresponding unitary matrix that is circulant.” §I p. 1 identifies W_d as the Birkhoff polytope centre with all entries 1/d. §III.B p. 7, Theorem 14 and Eq. (39) use (1−λ)B + λW_d for all λ in [0,1] to specify the segment.",
+      "hypotheses": "Every positive source dimension has exactly the same natural number d in Lean, and a proof of 0 < d. Conversely an admitted natural d gives a positive integer dimension with all d residues. The guard excludes Fin 0 and the undefined source reciprocal 1/0, and imposes no upper bound. The starting matrix B must be real and admit a circulant complex unitary lift. The real t satisfies both weak interval inequalities.",
+      "reviewer": "site-review-_t4g10yK5uT9o7Kslr0LO2OVZNn0uNt646ZjzZODU_U",
+      "scope": "For d = 1, the only bistochastic matrix is [1] and it is its own lift. For d = 2, §IV.A p. 9 Eq. (52) has B(a) with diagonal a and off-diagonal 1−a, where 0 ≤ a ≤ 1. Its circulant lift has diagonal i√a and off-diagonal √(1−a). Its row squared norms are a + (1−a) = 1 and the cross inner product cancels. A segment from B(1/2) to B(a) stays in the family because its diagonal is (1−t)/2 + ta ∈ [0,1]. For d = 3, §IV.A p. 9 Corollary 16 gives membership in U₃ all along the segment. If the starting matrix has cyclic coefficient v, the mixture has coefficients (1−t)/3 + tvᵣ and stays circulant. For d = 4, §IV.A p. 9 Theorem 17 directly gives the segment property in C₄ ∩ U₄. Its bracelet characterization is accompanied by star-shapedness in that circulant slice, not a statement about all U₄. §IV.B p. 11 Lemma 18 identifies C_d ∩ U_d with C_d^2 in these low orders, so each of the preceding segment memberships is membership in C_d^2. The first unaddressed order for either circulant restriction in this version is d = 5. The text's d > 3 applies to U_d in the opening clause, so the unrestricted question has a different boundary.\n\nThe other §V restriction is L4H-20261215-061204-94B9-CirculantUnistochasticStarShapedness, whose frozen revision 1 is 312519468e07a7baa0b7193364499060161d6bde. Its Target.lean lines 7–11 require a real coefficient vector proving B circulant and a separate, unrestricted complex unitary U realizing B. Lines 19–25 use the same predicate on the whole segment. For 1 ≤ d ≤ 4 the two problems have equivalent fixed-order clauses by Lemma 18. In every d the lift argument yields C_d^2 ⊆ C_d ∩ U_d, but the reverse transfer beyond order four would require circulant realizability. Conjecture 19 in §IV.B p. 11 asks for universal equality of those sets. The supplied catalogue records L4H-20261209-022631-3A19-CirculantUnitaryLiftConjecture19 as disproved, ruling out universal predicate equality. A witness to unequal sets supplies neither an admissible starting point with a failing W_d-segment nor a segment theorem. Its scope is equality of the membership predicates.\n\nL4H-20261209-021829-1DF0-UnistochasticStarShapedness covers U_d at the start and the end. A positive answer to that unrestricted question would imply the first restricted property because mixtures of circulants are circulant. The resulting arbitrary unitary lift gives no circulant lift in general. The records L4H-20261209-021829-3A0D-CirculantBraceletSufficiency and L4H-20261209-022629-1422-BraceletBistochasticMatrixMonoid address bracelet sufficiency and bracelet multiplication respectively. The former counterexample begins at a non-unistochastic matrix and by itself provides no admissible B and segment parameter for the present question. L4H-20261209-022702-1DF6-DoublyCirculantUnistochasticMonoid tests arbitrary products of two members of C_d^2. Its disproof concerns multiplication. An arbitrary product failure yields a star-shapedness failure only with an additional construction locating an excluded product on a segment from W_d to an admitted matrix. The supplied record gives no such construction. Theorem 20 bounds spectra in a complex hypocycloid, and Lemma 21 proves a multiplication property of that scalar region. Neither implication supplies a circulant unitary for the whole matrix with the interpolated entries.\n\nThe four supplied catalogue snapshots rajchel.json, rajchel-star.json, rajchel-circulant.json and bracelet.json and the sibling frozen target are the duplicate-check scope. They do not identify a separate full-range equivalent target or a complete answer to the current one. The registration therefore credits the four authors for the original question and for the stated low-order results. Its form and registration kind are open-question for the fixed v1, and its dated open-as-of reference is 2021-01-27. The other five references locate definitions, the segment convention and partial coverage. The fixed materials give no full-range result to record as written-proof or prior-solution.",
+      "source_statement": "Grzegorz Rajchel-Mieldzioć, Kamil Korzekwa, Zbigniew Puchała and Karol Życzkowski, Algebraic and geometric structures inside the Birkhoff polytope, arXiv:2101.11288v1 (arXiv banner 27 January 2021), §V, printed and PDF p. 13, final paragraph, the second restriction inside the parentheses. https://arxiv.org/pdf/2101.11288v1#page=13\n\n“Obviously, the star-shapedness of the set of unistochastic matrices U_d for d > 3 is still left open, but one may also want to attack a simpler problem restricting to circulant unistochastic matrices (or even to doubly circulant unistochastic matrices).”"
+    },
+    "dependencies": "§II p. 3, Definition 4 requires Bⱼₖ = |Uⱼₖ|² for a unitary U. §II p. 4, Definition 5, Eq. (7) gives Mⱼ₊ₗ,ₖ = Mⱼ,ₖ₋ₗ with operations modulo d. Definition 6 reads “The set of d × d doubly circulant unistochastic matrices C_d^2 consists of these circulant unistochastic matrices for which there exists the corresponding unitary matrix that is circulant.” §I p. 1 identifies W_d as the Birkhoff polytope centre with all entries 1/d. §III.B p. 7, Theorem 14 and Eq. (39) use (1−λ)B + λW_d for all λ in [0,1] to specify the segment. Target.lean lines 1–3 import Mathlib.Analysis.Complex.Basic, Mathlib.LinearAlgebra.Matrix.Circulant and Mathlib.LinearAlgebra.UnitaryGroup. The frozen README lines 1, 5–10, 18–22, 36, 40–43 and 47–51 match the decoded en/zh title, statement and assumptions for admin revision 3 verbatim, comparing the title as plain text without the Markdown heading marker. In the deployment-locked KaTeX 0.19.1, strict rendering passed for 8 English statement and 21 English assumption spans and 9 Chinese statement and 20 Chinese assumption spans. The English display includes the interval condition and the Chinese inline range gives the same t ∈ [0,1] before the display. The Chinese display ends with sentence punctuation. The defining equations, domains, intersections, subscripts and square exponents agree. The English centre equation (W_d)ⱼₖ = 1/d for all j,k is expressed in Chinese with the words 每个元素. The three frozen Chinese sections select Definition 6 for both the input and output, matching the English meaning.",
+    "domains": "Positive natural dimensions, Fin d as both finite residue index types, real matrices B, complex coefficient vectors for unitary lifts and real parameters on [0,1]. For d > 0, sending i : Fin d to the residue of i.val is a bijection with ℤ/dℤ. Its inverse takes the least nonnegative representative. In this range Fin subtraction has value (i.val + d − j.val) mod d, so the bijection carries i − j to the residue difference. Relabel both rows and columns along this bijection, which preserves equality, conjugate transpose, multiplication by a finite reindexing of the summation variable, and the identity.",
+    "nonvacuity": "For every d > 0 define z₀ = 1 and zᵣ = 0 for r ≠ 0. Since i − j is zero exactly when i = j, Matrix.circulant z is I_d. It is unitary and its squared moduli are I_d, so the starting-matrix premise is inhabited. The centre has a circulant unitary lift for every d > 0. Set ε = 0 for even d and ε = 1 for odd d, and put zᵣ = d^(−1/2) exp(π i r(r+ε)/d) for integer r, where i in the exponential is the imaginary unit. Replacing r by r+d multiplies zᵣ by exp(π i(2r+d+ε)) = 1, so z is defined on residues. For rows j and k of U with Uⱼₗ = zⱼ₋ₗ, put a = j−k and reindex by r = k−l mod d. Their inner product is Σᵣ zᵣ₊ₐ conj(zᵣ) = d^(−1) exp(π i a(a+ε)/d) Σᵣ₌₀^{d−1} exp(2π i a r/d). It equals 1 for a = 0 and 0 for distinct rows by the finite geometric sum of a nontrivial d-th root of unity. Thus UU† = I, and U†U = I follows since U is square. Every |zᵣ|² is 1/d, giving W_d. This construction checks the centre independently of the unknown interior segment property.",
+    "preparer": "site-publication-779d745f91d5c75fd0f93e964afbdbe837a15604",
+    "reviewer": "site-review-_t4g10yK5uT9o7Kslr0LO2OVZNn0uNt646ZjzZODU_U",
+    "source_sha256": "3b3a4294a9f182a441af3ea68ab2734dde364fa41c09c639114d0abb8d65c9c8",
+    "target_digest": "72faaf387bd00b7a21a8b2de20482dabb7bf4dd7f7802399f5a5ebcc06ba0219"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Grzegorz Rajchel-Mieldzioć",
+      "Kamil Korzekwa",
+      "Zbigniew Puchała",
+      "Karol Życzkowski"
+    ],
+    "locator": "Section V, printed p. 13, the parenthetical restriction to doubly circulant unistochastic matrices in the final paragraph.",
+    "path": "README.md",
+    "prior_credit": "Rajchel-Mieldzioć, Korzekwa, Puchała and Życzkowski give the order-two case through Eq. (52), the order-three star-shapedness through Corollary 16, and the order-four circulant star-shapedness through Theorem 17. Lemma 18 transfers these conclusions to the doubly circulant set. Order one is immediate.",
+    "revision": "779d745f91d5c75fd0f93e964afbdbe837a15604",
+    "sha256": "3b3a4294a9f182a441af3ea68ab2734dde364fa41c09c639114d0abb8d65c9c8"
+  },
+  "source_digest": "3b3a4294a9f182a441af3ea68ab2734dde364fa41c09c639114d0abb8d65c9c8",
+  "sources": {
+    "README.md": {
+      "sha256": "3b3a4294a9f182a441af3ea68ab2734dde364fa41c09c639114d0abb8d65c9c8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Basic\nimport Mathlib.LinearAlgebra.Matrix.Circulant\nimport Mathlib.LinearAlgebra.UnitaryGroup\n\n/-- Membership in the doubly circulant unistochastic set of Definition 6. -/\ndef DoublyCirculantStarShaped.HasCirculantLift {d : ℕ}\n    (B : Matrix (Fin d) (Fin d) ℝ) : Prop :=\n  ∃ z : Fin d → ℂ, Matrix.circulant z ∈ Matrix.unitaryGroup (Fin d) ℂ ∧\n    B = Matrix.of (fun i j => ‖z (i - j)‖ ^ 2)\n\n/-- The flat van der Waerden matrix in positive dimension. -/\ndef DoublyCirculantStarShaped.flatMatrix (d : ℕ) : Matrix (Fin d) (Fin d) ℝ :=\n  Matrix.of (fun _ _ => (1 : ℝ) / (d : ℝ))\n\n/-- The doubly circulant star-shapedness question in Section V of arXiv:2101.11288v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 0 < d →\n    ∀ B : Matrix (Fin d) (Fin d) ℝ, DoublyCirculantStarShaped.HasCirculantLift B →\n      ∀ t : ℝ, 0 ≤ t → t ≤ 1 →\n        DoublyCirculantStarShaped.HasCirculantLift\n          ((1 - t) • DoublyCirculantStarShaped.flatMatrix d + t • B)\n",
+    "state": "preparing",
+    "target_digest": "72faaf387bd00b7a21a8b2de20482dabb7bf4dd7f7802399f5a5ebcc06ba0219"
+  },
+  "target_id": "proposition"
+}
